@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verify Product</title>
+</head>
+<body>
+
+<h2>Product Verification</h2>
+<div id="result"></div>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || {};
+
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+
+if(products[id]) {
+  products[id].scans += 1;
+  localStorage.setItem("products", JSON.stringify(products));
+
+  let trust = 100 - (products[id].scans * 5);
+
+  let status = "✅ Genuine Product";
+  if(products[id].scans > 5) {
+    status = "⚠️ Suspicious (Too many scans)";
+  }
+
+  document.getElementById("result").innerHTML = `
+    <h3>${status}</h3>
+    <p>Name: ${products[id].name}</p>
+    <p>Brand: ${products[id].brand}</p>
+    <p>Serial: ${products[id].serial}</p>
+    <p>Price: ₹${products[id].price}</p>
+    <p>Scans: ${products[id].scans}</p>
+    <p>Trust Score: ${trust}</p>
+  `;
+} else {
+  document.getElementById("result").innerHTML = "<h3>❌ Fake Product</h3>";
+}
+</script>
+<a id="link" target="_blank">Open Verification Page</a>
+</body>
+</html>

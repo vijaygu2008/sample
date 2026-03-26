@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ElectroTrust</title>
+</head>
+<body>
+
+<h2>Add Product</h2>
+
+<input type="text" id="name" placeholder="Product Name"><br><br>
+<input type="text" id="brand" placeholder="Brand"><br><br>
+<input type="text" id="serial" placeholder="Serial Number"><br><br>
+<input type="number" id="price" placeholder="Price"><br><br>
+
+<button onclick="addProduct()">Generate QR</button>
+
+<div id="qrcode"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || {};
+
+function addProduct() {
+  let id = Date.now(); // unique ID
+
+  let product = {
+    name: document.getElementById("name").value,
+    brand: document.getElementById("brand").value,
+    serial: document.getElementById("serial").value,
+    price: document.getElementById("price").value,
+    scans: 0
+  };
+
+  products[id] = product;
+  localStorage.setItem("products", JSON.stringify(products));
+
+ let url = "https://vijaygu2008.github.io/sample/productverify.html?id=" + id;
+
+  document.getElementById("qrcode").innerHTML = "";
+  new QRCode(document.getElementById("qrcode"), url);
+}
+</script>
+
+</body>
+</html>
